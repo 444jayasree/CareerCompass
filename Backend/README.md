@@ -1,57 +1,51 @@
 # CareerCompass Backend
 
-Spring Boot REST API for the CareerCompass React frontend.
+Spring Boot REST API + MySQL. The chatbot is a free rule-based career guidance assistant; no paid AI API key is required.
 
 ## Requirements
-- Java JDK 17 or later
-- Maven (or use the Maven wrapper if you add one)
-- MySQL Server running locally
+- JDK 21 or newer
+- Apache Maven 3.9+
+- MySQL Server 8+
 
-## 1. Create the database
-Open MySQL Workbench or the MySQL command line and run:
+## Database
+The app connects to MySQL database `careercompass` and creates it automatically when the MySQL account has permission. Otherwise run:
 
 ```sql
 CREATE DATABASE careercompass;
 ```
 
-## 2. Configure the MySQL password
-Open `src/main/resources/application.properties` and replace `YOUR_MYSQL_PASSWORD` with your local MySQL password.
-
-Default username is `root`. Change it if your MySQL username is different.
-Do not commit real passwords to GitHub.
-
-## 3. Start the backend
-Open Command Prompt in this project folder and run:
+## Run on Windows
+Set your database password only in your local terminal (do not commit it):
 
 ```cmd
-mvn spring-boot:run
+set DB_USERNAME=root
+set DB_PASSWORD=YOUR_MYSQL_PASSWORD
+"C:\Program Files\Apache\apache-maven-3.10.3\bin\mvn.cmd" spring-boot:run
 ```
 
-The API runs at `http://localhost:8080`.
+Or double-click `run-backend.bat` if Maven is installed at the path used in that file.
 
-## 4. Test endpoints
-- `GET http://localhost:8080/api/health`
-- `GET http://localhost:8080/api/careers`
-- `POST http://localhost:8080/api/career-matcher/recommendations`
-- `POST http://localhost:8080/api/chat`
+If `mvn` is recognized on your computer, you can use `mvn spring-boot:run`.
+
+## Test
+Open:
+- http://localhost:8080/api/health
+- http://localhost:8080/api/careers
+
+Expected health response:
+`{"application":"CareerCompass Backend","status":"ok"}`
+
+## API endpoints
+- `GET /api/health`
+- `GET /api/careers`
+- `POST /api/career-matcher/recommendations`
+- `POST /api/assessment`
+- `POST /api/chat`
 
 Example matcher JSON:
-
 ```json
-{
-  "education": "B.Tech",
-  "interest": "Technology",
-  "skills": ["Java", "HTML", "CSS", "JavaScript"]
-}
+{"education":"B.Tech","interest":"Technology","skills":["Java","Python"]}
 ```
 
-Example chat JSON:
-
-```json
-{
-  "message": "How can I become a frontend developer?"
-}
-```
-
-## Important
-The chatbot in this starter backend uses local rule-based sample responses (`demo-rule-based`). It is not connected to an external AI model yet. Do not describe it as a live AI chatbot until an AI provider is securely configured on the backend.
+## Security note
+Do not upload passwords, API keys or production database credentials to GitHub. For a public deployment, use environment variables and a managed database with restricted credentials.
